@@ -3,10 +3,18 @@ import Navbar from "@/components/Navbar/Navbar"
 import Footer from "@/components/Footer"
 import Provider from "@/lib/context/Provider"
 import { DM_Sans } from "next/font/google"
+import localFont from "next/font/local";
 
 const SITE_BASE_URL = process.env.NEXT_PUBLIC_SITE_BASE_URL
 
 const dmSans = DM_Sans({
+  subsets: ["latin"],
+  preload: true,
+  display: "swap"
+})
+
+const quagera = localFont({
+  src: "@/lib/utils/quagera.otf",
   subsets: ["latin"],
   preload: true,
   display: "swap"
@@ -118,7 +126,7 @@ export default function RootLayout({ children }) {
     url: SITE_BASE_URL,
   }
   return (
-    <html lang="en" data-scroll-behavior="smooth" suppressHydrationWarning>
+    <html lang="en" data-scroll-behavior="smooth" suppressHydrationWarning style={{ '--font-serif': quagera.style.fontFamily }}>
       <head>
         <script id="organization" type="application/ld+json"
           dangerouslySetInnerHTML={{

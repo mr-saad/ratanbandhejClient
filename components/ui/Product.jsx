@@ -11,12 +11,11 @@ export default function Product({
   variant,
   className,
 }) {
-  // border border-black/10
   return variant === "list" ? (
     <Link
       title={title}
       className={cn(
-        "group flex overflow-clip rounded-md transition-all focus-within:shadow-lg outline-none hover:shadow-lg",
+        "group border-black/5 dark:border-white/10 border-b pb-4 last:pb-0 last:border-none flex gap-2 md:gap-4 transition-all focus-within:shadow-lg outline-none",
         className,
       )}
       prefetch
@@ -45,11 +44,11 @@ export default function Product({
           />
         )}
       </div>
-      <div className="content-center p-2 md:p-5">
-        <h2 className="highlight line-clamp-3 font-serif leading-tight text-pretty capitalize md:text-2xl">
+      <div>
+        <h2 className="highlight line-clamp-3 leading-tight text-pretty capitalize md:text-2xl">
           {title}
         </h2>
-        <p className="line-clamp-2 text-sm">{description}</p>
+        <p className="line-clamp-2 text-sm md:text-base">{description}</p>
       </div>
     </Link>
   ) : (
@@ -75,7 +74,7 @@ export default function Product({
           />
         )}
         <div className="absolute inset-0 flex flex-col justify-end bg-linear-to-t from-[#111]/80 to-transparent p-2 opacity-0 transition-all group-focus-within:opacity-100 group-hover:opacity-100 md:p-5">
-          <h2 className="font-serif text-sm text-white capitalize md:text-base leading-[1.1]">
+          <h2 className="text-sm text-white capitalize md:text-base leading-[1.1]">
             {title}
           </h2>
         </div>

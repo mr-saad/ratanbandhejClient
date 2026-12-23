@@ -1,6 +1,6 @@
 import Button from "@/components/ui/Button"
 import ProductGrid from "@/components/ui/ProductGrid"
-import { ArrowRight, Gem, Leaf, Users } from "lucide-react"
+import { ArrowUp, Gem, Leaf, Users } from "lucide-react"
 import Image from "next/image"
 
 export const metadata = {
@@ -73,33 +73,33 @@ const About = () => {
         {/* 3. The Process / Values - Clean 3-Column Layout */}
         <section className="mx-auto mb-16 max-w-7xl">
           <ProductGrid
-            className={"grid-cols-1 gap-10 sm:grid-cols-2 lg:grid-cols-3"}
+            className={"grid-cols-1 gap-10 sm:grid-cols-2 lg:grid-cols-3 2xl:grid-cols-3"}
           >
             <div className="flex flex-col items-start gap-3">
-              <div className="rounded-xl bg-white-100 dark:bg-white/10 p-3">
+              <div className="flex gap-2 items-center">
                 <Users size={24} />
+                <h3 className="font-serif text-xl highlight">Community First</h3>
               </div>
-              <h3 className="font-serif text-xl">Community First</h3>
               <p>
                 We work directly with families in rural Kachchh, ensuring fair
                 wages and sustaining the livelihood of our artisan partners.
               </p>
             </div>
             <div className="flex flex-col items-start gap-3">
-              <div className="rounded-xl bg-white-100 dark:bg-white/10 p-3">
+              <div className="flex gap-2 items-center">
                 <Leaf size={24} />
+                <h3 className="font-serif text-xl highlight">Sustainable Dyes</h3>
               </div>
-              <h3 className="font-serif text-xl">Sustainable Dyes</h3>
               <p>
                 Our colors are derived from nature indigo, turmeric and madder
                 root keeping our fabrics safe for your skin and the earth.
               </p>
             </div>
             <div className="flex flex-col items-start gap-3">
-              <div className="rounded-xl bg-white-100 dark:bg-white/10 p-3">
+              <div className="flex gap-2 items-center">
                 <Gem size={24} />
+                <h3 className="font-serif text-xl highlight">Heirloom Quality</h3>
               </div>
-              <h3 className="font-serif text-xl">Heirloom Quality</h3>
               <p>
                 Bandhani is not fast fashion. It is art intended to be passed
                 down through generations, aging gracefully with every wear.
@@ -109,10 +109,10 @@ const About = () => {
         </section>
       </div>
       {/* 4. CTA Strip */}
-      <section className="bg-rose-100 px-5 py-20 text-center dark:bg-white/10">
+      <section className="bg-primary/10 px-5 py-20 text-center dark:bg-white/10">
         <h2 className="mb-6 font-serif text-3xl">Experience the tradition.</h2>
         <Button href={"/products"}>
-          View Latest Collection <ArrowRight className="ml-2" size={18} />
+          View Latest Collection <ArrowUp className="ml-2 rotate-45" size={18} />
         </Button>
       </section>
     </>

@@ -44,7 +44,7 @@ export default async function HeroCategories() {
               />
             )}
             <div className="absolute inset-0 flex flex-col justify-end bg-linear-to-t from-[#111]/70 to-transparent p-2 transition-all md:p-5">
-              <h2 className="font-serif text-sm text-white capitalize md:text-base">
+              <h2 className="text-sm text-white capitalize md:text-base">
                 {cat.type}
               </h2>
             </div>

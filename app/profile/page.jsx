@@ -7,6 +7,10 @@ import {
   Trash2,
   ShoppingCart,
   LoaderCircle,
+  SquareExclamationPoint,
+  Check,
+  RefreshCw,
+  ArrowUp,
 } from "lucide-react"
 import useRatanContext from "@/lib/hooks/useRatanContext"
 import Card from "@/components/ui/Card"
@@ -19,6 +23,7 @@ import useCartBtn from "@/lib/hooks/useCartBtn"
 import Empty from "@/components/ui/Empty"
 import cn from "@/lib/utils/cn"
 import { initialAuth } from "@/lib/context/Provider"
+import { X } from "lucide-react"
 
 export default function Profile() {
   const { auth, cart, setAuth, authLoading } = useRatanContext()
@@ -71,10 +76,10 @@ export default function Profile() {
           variant={"danger"}
           disabled={logoutLoading}
           onClick={onSignOut}
-          className={"gap-2"}
+          className={"gap-1"}
         >
-          <LogOut size={18} />
           <span>Sign Out</span>
+          <ArrowUp className="rotate-45" size={18} />
         </Button>
       </div>
 
@@ -143,7 +148,7 @@ export default function Profile() {
                       className="flex flex-col justify-between gap-5 border-b border-black/10 p-5 pl-0 transition-colors last:border-0 md:flex-row md:items-center dark:border-white/10"
                     >
                       <div className="flex items-start gap-5">
-                        <div className="shrink-0 rounded-lg bg-stone-200 dark:bg-rose-900/50">
+                        <div className="shrink-0 rounded-lg bg-stone-200 dark:bg-primary/50">
                           <Image
                             placeholder="blur"
                             blurDataURL={order?.product?.image?.lqip}
@@ -155,12 +160,12 @@ export default function Profile() {
                             width={70}
                             height={70}
                             alt={order?.product?.title}
-                            className="aspect-square object-cover"
+                            className="aspect-square object-cover rounded-md"
                           />
                         </div>
                         <div>
-                          <p className="text-sm">Order #{order?._id}</p>
-                          <p className="highlight">{order?.product?.title}</p>
+                          {/*<p className="text-sm">Order #{order?._id}</p>*/}
+                          <p className="highlight line-clamp-2 leading-none">{order?.product?.title}</p>
                           <p className="mt-1 text-sm">
                             Placed on{" "}
                             {new Date(order?._createdAt).toLocaleDateString(
@@ -171,7 +176,7 @@ export default function Profile() {
                           <div className="mt-2 flex items-center gap-2">
                             <div
                               className={cn(
-                                "text-sm font-medium",
+                                "text-sm flex gap-1 items-center",
                                 order.status === "Cancelled" ||
                                   order.status === "Error"
                                   ? "text-red-700"
@@ -180,10 +185,17 @@ export default function Profile() {
                                     : "text-orange-600",
                               )}
                             >
-                              <span className="mr-1 inline-block h-2 w-2 rounded-full bg-current"></span>
+                              {order.status === "Cancelled" ?
+                                <X size={16} />
+                                : order.status === "Error"
+                                  ? <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><path d="M12 15V4" /><path d="M12 20h.01" /></svg>
+                                  : order.status === "Shipped"
+                                    ? <Check size={16} />
+                                    : <RefreshCw size={16} />}
+                              {/*<span className="mr-1 inline-block h-2 w-2 rounded-full bg-current"></span>*/}
                               {order?.status}
                             </div>
-                            <p className="font-serif font-medium">
+                            <p>
                               ₹{order?.product?.price}
                             </p>
                           </div>
@@ -297,9 +309,9 @@ const CartItem = ({ _id, slug, title, image, price, handleRemoveFromCart }) => {
 const NavButton = ({ active, onClick, icon: Icon, label }) => (
   <button
     onClick={onClick}
-    className={`flex shrink-0 cursor-pointer items-center gap-2 px-4 py-3 text-sm font-medium transition-all duration-200 md:w-full ${active
-      ? "bg-rose-700 text-white"
-      : " hover:bg-rose-100 focus-visible:bg-rose-100"
+    className={`flex shrink-0 cursor-pointer items-center gap-2 px-4 py-2 text-sm font-medium transition-all duration-200 md:w-full ${active
+      ? "bg-primary text-white"
+      : " hover:bg-primary/10 focus-visible:bg-primary/10"
       }`}
   >
     <Icon size={18} className={active ? "text-white" : ""} />

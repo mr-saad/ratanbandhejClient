@@ -123,7 +123,7 @@ export default function FilterPopover({
           <PopoverContent
             align="start"
             className={
-              "bg-rose-50 dark:bg-[#130006]"
+              "bg-primary-bg dark:bg-[#130006]"
             }
           >
             <div className="relative grow">

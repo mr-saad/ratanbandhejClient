@@ -34,7 +34,7 @@ export default function CartLink() {
       </SheetTrigger>
       <SheetContent
         className={
-          "grid grid-rows-[auto_1fr_auto] border-black/5 bg-white dark:border-white/10 dark:bg-stone-950"
+          "grid grid-rows-[auto_1fr_auto] border-black/5 bg-primary-bg dark:border-white/10 dark:bg-black"
         }
       >
         <SheetHeader>

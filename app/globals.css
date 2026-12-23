@@ -5,8 +5,9 @@
 @theme {
   --breakpoint-3xl: 120rem;
 
-  --color-primary: var(--color-rose-700);
-  --color-primary-dark: var(--color-rose-800);
+  --color-primary: var(--color-cyan-700);
+  --color-primary-bg: var(--color-cyan-50);
+  --color-primary-dark: var(--color-cyan-800);
 }
 
 * {
@@ -36,7 +37,7 @@ html {
 }
 
 body {
-  @apply bg-rose-50 text-stone-600 accent-rose-700 transition-colors duration-300 dark:bg-[#130006] dark:text-stone-400;
+  @apply bg-primary-bg text-stone-600 accent-primary transition-colors duration-300 dark:bg-[#130006] dark:text-stone-400;
 }
 
 .nav {
@@ -48,19 +49,19 @@ body {
 }
 
 .highlight {
-  @apply text-stone-950 dark:text-white;
+  @apply text-black dark:text-white;
 }
 
 .heading {
-  @apply mb-2 font-serif text-3xl text-stone-950 capitalize dark:text-white;
+  @apply mb-2 font-serif text-3xl text-black capitalize dark:text-white;
 }
 
 .input {
-  @apply w-full border-0 px-2 py-1 rounded-md bg-white dark:bg-white/10 text-stone-800 transition-all outline-none focus-visible:border-black/10 disabled:opacity-50 dark:border-white/10 dark:text-white dark:focus-visible:border-white/10;
+  @apply w-full border-0 px-2 py-1 rounded-md bg-white dark:bg-white/10 text-black transition-all outline-none focus-visible:border-black/10 disabled:opacity-50 dark:border-white/10 dark:text-white dark:focus-visible:border-white/10;
 }
 
 .link {
-  @apply transition hover:text-rose-700 focus-visible:text-rose-700;
+  @apply transition hover:text-primary focus-visible:text-primary;
 }
 
 input[type="number"]::-webkit-inner-spin-button {
@@ -82,5 +83,5 @@ input[type="number"]::-webkit-outer-spin-button {
 }
 
 .swiper-pagination {
-  @apply w-fit! rounded-md bg-rose-700 px-2 [--swiper-pagination-bottom:auto] [--swiper-pagination-bullet-inactive-color:#fff] [--swiper-pagination-bullet-inactive-opacity:0.5] [--swiper-pagination-color:#fff] [--swiper-pagination-top:0.5rem];
+  @apply w-fit! rounded-md bg-primary px-2 [--swiper-pagination-bottom:auto] [--swiper-pagination-bullet-inactive-color:#fff] [--swiper-pagination-bullet-inactive-opacity:0.5] [--swiper-pagination-color:#fff] [--swiper-pagination-top:0];
 }

@@ -17,7 +17,7 @@ export default function ImgSwiper({ data, title }) {
     <>
       {mounted ? (
         <Swiper
-          className="aspect-square max-w-full sm:rounded-md [&_.swiper-pagination]:left-2!"
+          className="aspect-square max-w-full sm:rounded-md"
           modules={[Pagination]}
           pagination={{ clickable: true }}
         >

@@ -5,7 +5,8 @@ import { Swiper, SwiperSlide } from "swiper/react"
 import { Pagination, Autoplay } from "swiper/modules"
 import "swiper/css"
 import "swiper/css/pagination"
-import Button from "@/components/ui/Button"
+import Link from "next/link";
+import { ArrowUp } from "lucide-react";
 
 export default function CarouselSwiper({ newArrivals }) {
   const [mounted, setMounted] = useState(false)
@@ -33,15 +34,15 @@ export default function CarouselSwiper({ newArrivals }) {
               key={prod._id}
               className="grid! items-center gap-5 select-none md:grid-cols-2"
             >
-              <div>
-                <h2 className="highlight font-serif text-xl capitalize leading-[1.1]">
-                  {prod.title}
+              <Link href={"/products/" + prod.slug}>
+                <h2 className="transition text-black dark:text-white hover:text-primary focus-visible:text-primary flex text-xl capitalize leading-none ">
+                  <span className="line-clamp-2 pb-0.5">{prod.title}</span> <ArrowUp className="rotate-45 shrink-0 text-primary" />
                 </h2>
-                <p className="mb-2 line-clamp-2">{prod.description}</p>
-                <Button prefetch={true} href={"/products/" + prod.slug}>
+                <p className="mt-1.5 line-clamp-2 pb-0.5 leading-none">{prod.description}</p>
+                {/*<Button prefetch={true} href={"/products/" + prod.slug}>
                   View More
-                </Button>
-              </div>
+                </Button>*/}
+              </Link>
               {prod.image && (
                 <div className="md:justify-self-end">
                   <Image

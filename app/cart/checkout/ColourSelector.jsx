@@ -120,7 +120,7 @@ const ColourSelector = ({ _id, colours, price, setTotal, prod }) => {
           <div className="flex gap-2">
             <select
               id={`colours-${index}-${_id}`}
-              className={cn("input clr capitalize cursor-pointer", "bg-rose-50! dark:bg-white/10!")}
+              className={cn("input clr capitalize cursor-pointer", "bg-primary-bg! dark:bg-white/10!")}
               value={item.colour}
               onChange={(e) => handleSelectChange(index, e.target.value)}
             >
@@ -144,7 +144,7 @@ const ColourSelector = ({ _id, colours, price, setTotal, prod }) => {
                 min={1}
                 max={item.maxQuantity}
                 disabled={item.maxQuantity === 1}
-                className={cn("input qnt peer capitalize bg-rose-50! dark:bg-white/10!", item.maxQuantity > 1 && "pr-3!")}
+                className={cn("input qnt peer capitalize bg-primary-bg! dark:bg-white/10!", item.maxQuantity > 1 && "pr-3!")}
                 value={item.quantity}
                 onChange={(e) => handleQuantityChange(index, e.target.value)}
               />

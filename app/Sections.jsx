@@ -1,7 +1,7 @@
 import Product from "@/components/ui/Product"
 import ProductGrid from "@/components/ui/ProductGrid"
 import Button from "@/components/ui/Button"
-import { ChevronRight } from "lucide-react"
+import { ArrowUp } from "lucide-react"
 import sanity from "@/lib/server/sanity"
 
 export default async function Sections() {
@@ -41,7 +41,7 @@ function Section({ title, products }) {
           prefetch={true}
           href={"/products?category=" + title}
         >
-          <ChevronRight />
+          <ArrowUp className="rotate-45" />
         </Button>
       </div>
       <ProductGrid>

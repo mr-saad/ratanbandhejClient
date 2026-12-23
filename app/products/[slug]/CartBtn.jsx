@@ -49,7 +49,7 @@ export default function CartBtn({ prod }) {
             <span className="flex items-center justify-center gap-1">
               <ShoppingCart
                 size={18}
-                className="cursor-pointer stroke-rose-700"
+                className="cursor-pointer stroke-primary"
               />
             </span>
           </Button>

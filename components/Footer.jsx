@@ -18,10 +18,10 @@ export default function Footer() {
   return (
     <footer className={cn(pathname !== "/" ? "mt-20" : "")}>
       <div className="mx-auto p-5 lg:max-w-7xl">
-        <h2 className="font-serif text-4xl text-rose-700">Ratan Bandhej</h2>
+        <h2 className="font-serif text-4xl text-primary">Ratan Bandhej</h2>
         <h2 className="font-serif text-3xl md:text-4xl">
           Unfold the art of{" "}
-          <span className="text-rose-700 italic">Bandhani.</span>
+          <span className="text-primary italic">Bandhani.</span>
         </h2>
         {/* <form>
             <p className="max-w-xl text-balance">
