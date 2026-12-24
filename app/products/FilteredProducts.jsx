@@ -4,7 +4,6 @@ import { useSearchParams, useRouter, usePathname } from "next/navigation"
 import ProductGrid from "@/components/ui/ProductGrid"
 import { useEffect, useState } from "react"
 import Empty from "@/components/ui/Empty"
-import Link from "next/link"
 import FilterPopover from "./FilterPopover"
 import Button from "@/components/ui/Button"
 
@@ -82,7 +81,7 @@ export default function FilteredProducts({ data }) {
       {products.length > 0 ? (
         <ProductGrid
           variant={view === "list" ? "list" : "grid"}
-          className={"mt-4"}
+          className={`mt-4 ${view === "list" ? "gap-4" : ""}`}
         >
           {products.map((product, index) => {
             return (

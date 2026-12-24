@@ -10,6 +10,7 @@ import Head from "next/head"
 import Card from "@/components/ui/Card"
 import Button from "@/components/ui/Button"
 import { LoaderCircle } from "lucide-react"
+import cn from "@/lib/utils/cn";
 
 export default function Checkout() {
   const { replace, back } = useRouter()
@@ -100,7 +101,7 @@ export default function Checkout() {
                           height={80}
                         />
                         <div className="w-full">
-                          <p className="highlight line-clamp-2 leading-none">
+                          <p className="highlight line-clamp-2 pb-0.5 leading-none">
                             {prod.title}
                           </p>
                           {prod.colours && (
@@ -142,7 +143,7 @@ export default function Checkout() {
                       name="address"
                       id="address"
                       placeholder=" "
-                      className="input peer"
+                      className={cn("input peer border! border-black/10 dark:border-none")}
                       required
                     ></textarea>
                     <label htmlFor="address" className="floating-label">
@@ -155,7 +156,7 @@ export default function Checkout() {
                     name="note"
                     id="note"
                     placeholder=" "
-                    className="input peer"
+                    className={cn("input peer border! border-black/10 dark:border-none")}
                   ></textarea>
                   <label htmlFor="note" className="floating-label">
                     Additional Note

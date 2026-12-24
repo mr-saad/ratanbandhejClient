@@ -11,7 +11,7 @@ import {
   SheetTitle,
   SheetTrigger,
 } from "../ui/sheet"
-import { ShoppingCart, Trash2 } from "lucide-react"
+import { ShoppingCart,  XIcon, Trash2 } from "lucide-react"
 import Image from "next/image"
 import useCartBtn from "@/lib/hooks/useCartBtn"
 import Link from "next/link"
@@ -33,6 +33,7 @@ export default function CartLink() {
         </div>
       </SheetTrigger>
       <SheetContent
+        showCloseButton={false}
         className={
           "grid grid-rows-[auto_1fr_auto] border-black/5 bg-primary-bg dark:border-white/10 dark:bg-black"
         }
@@ -41,9 +42,21 @@ export default function CartLink() {
           <SheetTitle className={"highlight text-3xl font-bold"}>
             Cart
           </SheetTitle>
+           <SheetClose
+            render={
+              <Button
+                variant="secondary"
+                className="border-none text-black dark:text-white px-0"
+                size="icon-sm"
+              />
+            }
+          >
+            <XIcon />
+            <span className="sr-only">Close</span>
+          </SheetClose>
         </SheetHeader>
         <div
-          className="grid content-start gap-5 overflow-auto"
+          className="grid content-start gap-4 overflow-auto"
           style={{ scrollbarWidth: 0 }}
         >
           {cart?.length > 0 ? (
@@ -52,7 +65,7 @@ export default function CartLink() {
                 <div
                   key={item.slug}
                   className={cn(
-                    "mx-5 flex items-start justify-between gap-2 border-black/5 pb-5 dark:border-white/10",
+                    "mx-5 flex items-start justify-between gap-2 border-black/5 pb-4 dark:border-white/10",
                     index !== cart.length - 1 && "border-b",
                   )}
                 >

@@ -77,7 +77,7 @@ const About = () => {
           >
             <div className="flex flex-col items-start gap-3">
               <div className="flex gap-2 items-center">
-                <Users size={24} />
+                <Users size={20} />
                 <h3 className="font-serif text-xl highlight">Community First</h3>
               </div>
               <p>
@@ -87,7 +87,7 @@ const About = () => {
             </div>
             <div className="flex flex-col items-start gap-3">
               <div className="flex gap-2 items-center">
-                <Leaf size={24} />
+                <Leaf size={20} />
                 <h3 className="font-serif text-xl highlight">Sustainable Dyes</h3>
               </div>
               <p>
@@ -97,7 +97,7 @@ const About = () => {
             </div>
             <div className="flex flex-col items-start gap-3">
               <div className="flex gap-2 items-center">
-                <Gem size={24} />
+                <Gem size={20} />
                 <h3 className="font-serif text-xl highlight">Heirloom Quality</h3>
               </div>
               <p>

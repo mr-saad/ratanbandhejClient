@@ -15,13 +15,13 @@ export default function Product({
     <Link
       title={title}
       className={cn(
-        "group border-black/5 dark:border-white/10 border-b pb-4 last:pb-0 last:border-none flex gap-2 md:gap-4 transition-all focus-within:shadow-lg outline-none",
+        "group border-black/5 dark:border-white/10 border-b pb-4 last:pb-0 last:border-none flex gap-2 md:gap-4 transition-all outline-none",
         className,
       )}
       prefetch
       href={`/products/${slug}`}
     >
-      <div className="overflow-clip shrink-0 w-30 md:w-3xs">
+      <div className="overflow-clip rounded-md shrink-0 w-30 md:w-3xs">
         {image && (
           <Image
             quality={60}
@@ -45,10 +45,10 @@ export default function Product({
         )}
       </div>
       <div>
-        <h2 className="highlight line-clamp-3 leading-tight text-pretty capitalize md:text-2xl">
+        <h2 className="highlight line-clamp-3 pb-0.5 leading-none text-pretty capitalize md:text-xl">
           {title}
         </h2>
-        <p className="line-clamp-2 text-sm md:text-base">{description}</p>
+        <p className="line-clamp-2 pb-0.5 text-sm md:text-base leading-none mt-2">{description}</p>
       </div>
     </Link>
   ) : (
@@ -74,7 +74,7 @@ export default function Product({
           />
         )}
         <div className="absolute inset-0 flex flex-col justify-end bg-linear-to-t from-[#111]/80 to-transparent p-2 opacity-0 transition-all group-focus-within:opacity-100 group-hover:opacity-100 md:p-5">
-          <h2 className="text-sm text-white capitalize md:text-base leading-[1.1]">
+          <h2 className="text-sm text-white capitalize md:text-base leading-none pb-[.09rem] line-clamp-3">
             {title}
           </h2>
         </div>
