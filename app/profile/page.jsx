@@ -11,6 +11,7 @@ import {
   Check,
   RefreshCw,
   ArrowUp,
+  Clock,
 } from "lucide-react"
 import useRatanContext from "@/lib/hooks/useRatanContext"
 import Card from "@/components/ui/Card"
@@ -87,7 +88,7 @@ export default function Profile() {
       <div className="flex flex-col gap-5 md:flex-row">
         <aside>
           <Card className={"overflow-clip"}>
-            <nav className="flex overflow-x-auto *:grow md:flex-col">
+            <nav className="flex overflow-x-auto *:grow md:flex-col" style={{ scrollbarWidth: "none" }}>
               <NavButton
                 active={activeTab === "profile"}
                 onClick={() => setActiveTab("profile")}
@@ -139,66 +140,65 @@ export default function Profile() {
           {/* TAB: ORDERS */}
           {activeTab === "orders" && (
             <>
-              <div>
+              <div className="grid gap-4">
                 {authLoading || ordersLoading ? (
                   <p>Loading</p>
                 ) : orders?.length > 0 ? (
                   orders.map((order) => (
                     <div
                       key={order?._id}
-                      className="flex flex-col justify-between gap-5 border-b border-black/10 p-5 pl-0 transition-colors last:border-0 md:flex-row md:items-center dark:border-white/10"
+                      className="flex gap-3 border-b border-black/10 pb-4 transition last:border-0 dark:border-white/10"
                     >
-                      <div className="flex items-start gap-3">
-                        <div className="shrink-0 rounded-lg bg-white dark:bg-white/20">
-                          <Image
-                            placeholder="blur"
-                            blurDataURL={order?.product?.image?.lqip}
-                            style={{
-                              backgroundSize: "cover",
-                              backgroundRepeat: "no-repeat",
-                            }}
-                            src={`${order?.product?.image?.url}?w=70&auto=format`}
-                            width={70}
-                            height={70}
-                            alt={order?.product?.title}
-                            className="aspect-square object-cover rounded-md text-xs"
-                          />
-                        </div>
-                        <div>
-                          {/*<p className="text-sm">Order #{order?._id}</p>*/}
+                      <div className="shrink-0 rounded-lg bg-white dark:bg-white/20">
+                        <Image
+                          placeholder="blur"
+                          blurDataURL={order?.product?.image?.lqip}
+                          style={{
+                            backgroundSize: "cover",
+                            backgroundRepeat: "no-repeat",
+                          }}
+                          src={`${order?.product?.image?.url}?w=70&auto=format`}
+                          width={70}
+                          height={70}
+                          alt={order?.product?.title}
+                          className="aspect-square object-cover rounded-md text-xs"
+                        />
+                      </div>
+                      <div className="grow">
+                        <div className="flex flex-wrap items-center justify-between gap-1 grow">
                           <p className="highlight line-clamp-2 leading-none max-sm:text-sm pb-0.5">{order?.product?.title}</p>
-                          <p className="mt-1 text-sm">
-                            Placed on{" "}
+                          <p title="Placed On" className="max-sm:text-xs text-sm text-right ml-auto leading-none pb-0.5 flex gap-1">
+                            {/*<Clock size={16} />*/}
                             {new Date(order?._createdAt).toLocaleDateString(
-                              "in",
-                              { dateStyle: "medium" },
+                              "en",
+                              { dateStyle: "full" },
                             )}
                           </p>
-                          <div className="mt-2 flex items-center gap-2">
-                            <div
-                              className={cn(
-                                "text-sm flex gap-1 items-center",
-                                order.status === "Cancelled" ||
-                                  order.status === "Error"
-                                  ? "text-red-700"
-                                  : order.status === "Shipped"
-                                    ? "text-green-600"
-                                    : "text-orange-600",
-                              )}
-                            >
-                              {order.status === "Cancelled" ?
-                                <X size={16} />
-                                : order.status === "Error"
-                                  ? <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><path d="M12 15V4" /><path d="M12 20h.01" /></svg>
-                                  : order.status === "Shipped"
-                                    ? <Check size={16} />
-                                    : <RefreshCw size={16} />}
-                              {order?.status}
-                            </div>
-                            <p className="max-sm:text-sm">
-                              ₹{order?.product?.price}
-                            </p>
+                        </div>
+                        <div className="mt-2 flex items-center gap-2">
+                          <div
+                            className={cn(
+                              "text-sm flex gap-1 items-center",
+                              order.status === "Cancelled" ||
+                                order.status === "Error"
+                                ? "text-red-700"
+                                : order.status === "Shipped"
+                                  ? "text-green-600"
+                                  : "text-orange-600",
+                            )}
+                          >
+                            {order.status === "Cancelled" ?
+                              <X size={16} />
+                              : order.status === "Error"
+                                ? <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><path d="M12 15V4" /><path d="M12 20h.01" /></svg>
+                                : order.status === "Shipped"
+                                  ? <Check size={16} />
+                                  : <RefreshCw size={16} />}
+                            {order?.status}
                           </div>
+                          <p className="max-sm:text-sm">
+                            ₹{order?.product?.price}
+                          </p>
                         </div>
                       </div>
                     </div>
@@ -265,28 +265,28 @@ const CartItem = ({ _id, slug, title, image, price, handleRemoveFromCart }) => {
   const [cartOpLoading, setCartOpLoading] = useState(false)
   return (
     // <Card className={"overflow-clip"}>
-      <Link href={"/products/" + slug} className={cn("group flex gap-3 pb-4 border-b last:border-b-0 border-black/10 dark:border-white/10")}>
-        <div className="aspect-square shrink-0 w-17.5 overflow-clip bg-white dark:bg-white/20 rounded-md">
-          <Image
-            placeholder="blur"
-            blurDataURL={image.lqip}
-            width={70}
-            height={70}
-            style={{
-              backgroundSize: "cover",
-              backgroundRepeat: "no-repeat",
-            }}
-            src={`${image.url}?w=480&auto=format`}
-            alt={title}
-            className="h-full w-full scale-105 text-xs object-cover transition-transform duration-300 will-change-transform group-hover:scale-100 group-focus-visible:scale-100"
-          />
+    <Link href={"/products/" + slug} className={cn("group flex gap-3 pb-4 border-b last:border-b-0 border-black/10 dark:border-white/10")}>
+      <div className="aspect-square shrink-0 w-17.5 overflow-clip bg-white dark:bg-white/20 rounded-md">
+        <Image
+          placeholder="blur"
+          blurDataURL={image.lqip}
+          width={70}
+          height={70}
+          style={{
+            backgroundSize: "cover",
+            backgroundRepeat: "no-repeat",
+          }}
+          src={`${image.url}?w=480&auto=format`}
+          alt={title}
+          className="h-full w-full scale-105 text-xs object-cover transition-transform duration-300 will-change-transform group-hover:scale-100 group-focus-visible:scale-100"
+        />
 
-        </div>
-        <div className="grow">
-          <h4 className="highlight leading-none mb-1 line-clamp-2 pb-0.5 max-sm:text-sm">{title}</h4>
-          <div className="flex gap-3 justify-between items-center">
-            <p className="max-sm:text-sm">₹{price}</p>
-             <Button
+      </div>
+      <div className="grow">
+        <h4 className="highlight leading-none mb-1 line-clamp-2 pb-0.5 max-sm:text-sm">{title}</h4>
+        <div className="flex gap-3 justify-between items-center">
+          <p className="max-sm:text-sm">₹{price}</p>
+          <Button
             disabled={cartOpLoading}
             variant={"ghost"}
             className="text-red-600"
@@ -302,9 +302,9 @@ const CartItem = ({ _id, slug, title, image, price, handleRemoveFromCart }) => {
               <Trash2 size={14} />
             )}
           </Button>
-          </div>
         </div>
-      </Link>
+      </div>
+    </Link>
     // </Card>
   )
 }

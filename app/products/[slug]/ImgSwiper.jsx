@@ -34,7 +34,7 @@ export default function ImgSwiper({ data, title }) {
             }}
           >
             {data.map((img, index, arr) => (
-              <SwiperSlide key={img.url}>
+              <SwiperSlide key={img.url} zoom>
                 <Image
                   priority={index === 0}
                   fetchPriority={index === 0 ? "high" : "low"}
