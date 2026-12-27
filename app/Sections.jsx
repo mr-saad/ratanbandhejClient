@@ -32,7 +32,7 @@ export default async function Sections() {
 
 function Section({ title, products }) {
   return (
-    <div className="my-20">
+    <div className="my-20 first:mt-5">
       <div className="mb-5 flex items-center justify-between gap-5">
         <h3 className="heading mb-0! shrink-0">{title}</h3>
         <Button

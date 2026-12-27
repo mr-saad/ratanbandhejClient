@@ -21,7 +21,7 @@ export default function Product({
       prefetch
       href={`/products/${slug}`}
     >
-      <div className="overflow-clip rounded-md shrink-0 w-30 md:w-3xs">
+      <div className="overflow-clip rounded-md shrink-0 w-28 md:w-38">
         {image && (
           <Image
             quality={60}
@@ -40,15 +40,15 @@ export default function Product({
             src={`${image.url}?w=480&auto=format`}
             width={300}
             height={300}
-            className="aspect-square scale-105 object-cover object-top transition duration-300 ease-in-out will-change-transform group-focus-within:scale-100 group-hover:scale-100"
+            className="scale-105 object-cover object-top transition duration-300 ease-in-out will-change-transform group-focus-within:scale-100 group-hover:scale-100"
           />
         )}
       </div>
       <div>
-        <h2 className="highlight line-clamp-3 pb-0.5 leading-none text-pretty capitalize md:text-xl">
+        <h2 className="highlight line-clamp-3 pb-0.5 leading-none text-pretty capitalize max-sm:text-sm text-lg">
           {title}
         </h2>
-        <p className="line-clamp-2 pb-0.5 text-sm md:text-base leading-none mt-2">{description}</p>
+        <p className="line-clamp-2 pb-0.5 text-sm md:text-base leading-none mt-1">{description}</p>
       </div>
     </Link>
   ) : (

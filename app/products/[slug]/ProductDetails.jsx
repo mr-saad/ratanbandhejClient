@@ -14,19 +14,19 @@ export default function ProductDetails({
   }
   return (
     <div className="px-5 sm:px-0">
-      <h1 className="highlight leading-none mb-3 text-xl text-pretty capitalize md:mt-0 md:text-2xl">
+      <h1 className="highlight leading-none mb-3 text-lg text-pretty capitalize md:mt-0 md:text-xl">
         {title}
       </h1>
       <div className="flex items-center justify-between gap-2">
         <span>
-          <strong className="highlight text-xl">₹{price}</strong> + Shipping
+          <strong className="highlight text-lg">₹{price}</strong> + Shipping
         </span>
         <CartBtn prod={prod} />
       </div>
-      <p className="mt-2 whitespace-pre-wrap">{description}</p>
+      <p className="mt-3 whitespace-pre-wrap max-sm:text-sm">{description}</p>
 
-      {/*<hr className="mt-4 border-black/10 dark:border-white/10" />*/}
-      <table className="mt-4 w-full border-t leading-tight border-black/10 dark:border-white/10 [&_td:first-of-type]:border-r [&_td:first-of-type]:border-black/10 dark:[&_td:first-of-type]:border-white/10">
+
+      <table className="max-sm:text-sm mt-4 w-full border-t leading-tight border-black/10 dark:border-white/10 [&_td:first-of-type]:border-r [&_td:first-of-type]:border-black/10 dark:[&_td:first-of-type]:border-white/10">
         <tbody>
           {specs.split(";").map((item, index) => (
             <tr key={item} className="*:w-1/2">

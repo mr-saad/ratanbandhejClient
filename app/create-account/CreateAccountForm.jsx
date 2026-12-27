@@ -45,7 +45,7 @@ export default function CreateAccountForm() {
     setLoading(false)
   }
   return (
-    <form onSubmit={onSubmit} className="mx-auto mt-10 max-w-lg">
+    <form onSubmit={onSubmit} className="mx-auto mt-5 max-w-lg">
       <div className="grid gap-8">
         <div className="relative">
           <input

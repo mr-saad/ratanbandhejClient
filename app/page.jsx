@@ -3,6 +3,7 @@ import Carousel from "./Carousel"
 import Sections from "./Sections"
 import { quagera } from "@/lib/utils/quagera"
 import HeroCategories from "./HeroCategories"
+import Container from "@/components/ui/Container";
 
 export const revalidate = 86400
 
@@ -10,12 +11,12 @@ export default function Home() {
   return (
     <>
       <HeroCategories />
-      <div className="Container mx-auto pt-0!">
-        <div className="home mb-10 overflow-hidden">
+
           <Carousel />
-        </div>
+
+      <Container>
         <Sections />
-      </div>
+      </Container>
       <header className="relative before:transition-colors before:duration-300 flex h-[95vh] items-center before:absolute before:z-2 before:h-full before:w-full before:bg-linear-to-b before:from-transparent before:to-primary-bg dark:before:to-[#130006]">
         <HeaderImage />
         <div className="z-10 mx-auto grow px-5 text-black dark:text-white lg:max-w-7xl">

@@ -5,6 +5,7 @@ import getProducts from "@/lib/server/getProducts"
 import sanity from "@/lib/server/sanity"
 import Product from "@/components/ui/Product"
 import ProductGrid from "@/components/ui/ProductGrid"
+import Container from "@/components/ui/Container";
 
 
 const SITE_BASE_URL = process.env.NEXT_PUBLIC_SITE_BASE_URL
@@ -136,13 +137,13 @@ export default async function Slug(props) {
       <script type="application/ld+json"
         dangerouslySetInnerHTML={{ __html: JSON.stringify(breadcrumbSchema) }}
       />
-      <div className="mx-auto max-w-7xl pt-20 sm:pt-24! sm:p-5">
+      <Container isTop className="max-sm:px-0">
         <div className="grid gap-5 sm:grid-cols-2">
           <ImgSwiper data={product.images} title={product.title} />
           <ProductDetails product={product} />
         </div>
-      </div>
-      <div className="Container">
+      </Container>
+      <Container>
         {similars.length ? (
           <>
             <h2 className="heading">You Might Also Like</h2>
@@ -153,7 +154,7 @@ export default async function Slug(props) {
             </ProductGrid>
           </>
         ) : null}
-      </div>
+      </Container>
     </>
   )
 }

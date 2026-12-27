@@ -5,9 +5,9 @@
 @theme {
   --breakpoint-3xl: 120rem;
 
-  --color-primary: var(--color-cyan-700);
-  --color-primary-bg: var(--color-cyan-50);
-  --color-primary-dark: var(--color-cyan-800);
+  --color-primary: var(--color-mist-600);
+  --color-primary-bg: var(--color-mist-50);
+  --color-primary-dark: var(--color-mist-800);
 }
 
 * {
@@ -38,15 +38,11 @@ html {
 }
 
 body {
-  @apply bg-primary-bg text-stone-600 accent-primary transition-colors duration-300 dark:bg-[#130006] dark:text-stone-400;
+  @apply bg-primary-bg text-mist-600 accent-primary transition-colors duration-300 dark:bg-[#130006] dark:text-mist-400;
 }
 
 .nav {
   backdrop-filter: url(#svgfm-filter);
-}
-
-.Container {
-  @apply mx-auto p-5 pt-24 lg:max-w-7xl;
 }
 
 .highlight {
@@ -58,11 +54,11 @@ body {
 }
 
 .input {
-  @apply w-full border-0 px-2 py-1 rounded-md bg-white dark:bg-white/10 text-black transition-all outline-none focus-visible:border-black/10 disabled:opacity-50 dark:border-white/10 dark:text-white dark:focus-visible:border-white/10;
+  @apply w-full border border-black/5 dark:border-white/5 px-2 py-1 rounded-md bg-white dark:bg-white/10 text-black transition-all outline-none focus-visible:border-black/10 disabled:opacity-50  dark:text-white dark:focus-visible:border-white/10;
 }
 
 .link {
-  @apply transition hover:text-primary focus-visible:text-primary;
+  @apply transition hover:text-primary focus-visible:text-primary dark:hover:text-white dark:focus-visible:text-white;
 }
 
 input[type="number"]::-webkit-inner-spin-button {
@@ -78,10 +74,6 @@ input[type="number"]::-webkit-outer-spin-button {
 .floating-label {
   @apply pointer-events-none absolute -top-3 left-0 -translate-y-1/2 transition-all will-change-transform peer-placeholder-shown:top-1/2 peer-placeholder-shown:left-2 peer-focus:-top-2.5 peer-focus:left-0;
 }
-
-/*.home .swiper {
-  @apply pt-10! md:pt-0!;
-}*/
 
 .swiper-pagination {
   @apply w-fit! rounded-md bg-primary px-2 [--swiper-pagination-bottom:auto] [--swiper-pagination-bullet-inactive-color:#fff] [--swiper-pagination-bullet-inactive-opacity:0.5] [--swiper-pagination-color:#fff] [--swiper-pagination-top:0];

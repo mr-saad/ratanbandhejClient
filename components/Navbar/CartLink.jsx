@@ -39,7 +39,7 @@ export default function CartLink() {
         }
       >
         <SheetHeader>
-          <SheetTitle className={"highlight text-3xl font-bold"}>
+          <SheetTitle className={"highlight text-2xl font-bold"}>
             Cart
           </SheetTitle>
            <SheetClose
@@ -57,7 +57,7 @@ export default function CartLink() {
         </SheetHeader>
         <div
           className="grid content-start gap-4 overflow-auto"
-          style={{ scrollbarWidth: 0 }}
+          style={{ scrollbarWidth: "none" }}
         >
           {cart?.length > 0 ? (
             cart.map((item, index) => {
@@ -65,8 +65,8 @@ export default function CartLink() {
                 <div
                   key={item.slug}
                   className={cn(
-                    "mx-5 flex items-start justify-between gap-2 border-black/5 pb-4 dark:border-white/10",
-                    index !== cart.length - 1 && "border-b",
+                    "flex gap-2 px-4 items-start justify-between border-black/5 dark:border-white/10",
+                    // index !== cart.length - 1 && "border-b",
                   )}
                 >
                   <SheetClose
@@ -97,7 +97,7 @@ export default function CartLink() {
                   />
                   <Button
                     variant={"secondary"}
-                    className={"border-none p-0"}
+                    className={"border-none p-0 text-red-600"}
                     onClick={() => removeFromCartBtn(item)}
                   >
                     <Trash2 size={17} />

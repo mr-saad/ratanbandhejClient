@@ -1,3 +1,4 @@
+import Container from "@/components/ui/Container";
 import Link from "next/link"
 
 export const metadata = {
@@ -10,7 +11,7 @@ export const metadata = {
 
 export default function Terms() {
   return (
-    <div className="Container mx-auto max-w-4xl">
+    <Container isTop className="max-w-4xl">
       <h2 className="heading">Terms and Conditions</h2>
 
       <p>Welcome to Ratan Bandhej!</p>
@@ -136,6 +137,6 @@ export default function Terms() {
         free of charge, we will not be liable for any loss or damage of any
         nature.
       </p>
-    </div>
+    </Container>
   )
 }

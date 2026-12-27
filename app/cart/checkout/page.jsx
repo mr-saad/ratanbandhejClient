@@ -11,6 +11,7 @@ import Card from "@/components/ui/Card"
 import Button from "@/components/ui/Button"
 import { LoaderCircle } from "lucide-react"
 import cn from "@/lib/utils/cn";
+import Container from "@/components/ui/Container";
 
 export default function Checkout() {
   const { replace, back } = useRouter()
@@ -68,9 +69,9 @@ export default function Checkout() {
 
   if (authLoading)
     return (
-      <div className="Container highlight mx-auto max-w-2xl text-3xl font-bold">
+      <Container className="highlight max-w-2xl text-3xl font-bold">
         Loading
-      </div>
+      </Container>
     )
 
   return (
@@ -78,8 +79,8 @@ export default function Checkout() {
       <Head>
         <title>Checkout</title>
       </Head>
-      <div className="Container">
-        <h1 className="heading">Checkout</h1>
+      <Container isTop className="max-sm:px-0">
+        <h1 className="heading max-sm:px-5">Checkout</h1>
         {!authLoading ? (
           <form
             onSubmit={(e) => Submit(e)}
@@ -88,7 +89,7 @@ export default function Checkout() {
             <div className="grid content-start gap-5">
               {cart.map((prod, index) => {
                 return (
-                  <Card key={prod._id} className={"p-5"}>
+                  <Card key={prod._id} className={"p-5 max-sm:rounded-none"}>
                     <div className={`cartItem-${index} grid gap-4`}>
                       <div className="flex items-start gap-4">
                         <Image
@@ -101,7 +102,7 @@ export default function Checkout() {
                           height={80}
                         />
                         <div className="w-full">
-                          <p className="highlight line-clamp-2 pb-0.5 leading-none">
+                          <p className="highlight line-clamp-2 pb-0.5 leading-none text-sm">
                             {prod.title}
                           </p>
                           {prod.colours && (
@@ -122,7 +123,7 @@ export default function Checkout() {
               })}
             </div>
 
-            <Card className="sticky top-25 p-5">
+            <Card className="sticky top-25 p-5 max-sm:rounded-none">
               <div className="grid content-start gap-5">
                 <div className="relative mb-4 flex gap-2">
                   <input
@@ -194,7 +195,7 @@ export default function Checkout() {
         ) : (
           "Please Wait"
         )}
-      </div>
+      </Container>
     </>
   )
 }

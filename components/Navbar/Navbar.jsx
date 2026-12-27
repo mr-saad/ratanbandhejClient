@@ -9,7 +9,7 @@ import { quagera } from "@/lib/utils/quagera";
 export default function Navbar() {
   return (
     <nav
-      className={`nav fixed inset-x-2 top-2 z-12 grid grid-cols-[1fr_2fr_1fr] items-center justify-between rounded-md bg-primary-bg/80 px-4 py-3 select-none md:text-base`}
+      className={`nav fixed inset-x-2 top-2 z-12 grid grid-cols-[1fr_2fr_1fr] items-center justify-between rounded-md bg-primary-bg/90 px-4 py-2 select-none md:text-base`}
     >
       <svg
         xmlns="http://www.w3.org/2000/svg"

@@ -1,3 +1,4 @@
+import Container from "@/components/ui/Container";
 import Link from "next/link"
 
 export const metadata = {
@@ -10,7 +11,7 @@ export const metadata = {
 
 export default function Privacy() {
   return (
-    <div className="Container mx-auto max-w-4xl">
+    <Container isTop className="max-w-4xl">
       <h1 className="heading">Privacy Policy</h1>
       <p className="mb-2">Last updated - October 25, 2024</p>
       <p>
@@ -121,6 +122,6 @@ export default function Privacy() {
           </a>
         </li>
       </ul>
-    </div>
+    </Container>
   )
 }

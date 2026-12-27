@@ -8,7 +8,7 @@ export default function ContactForm() {
   }
 
   return (
-    <form onSubmit={handleFormSubmit} className="grid gap-5 pt-5 md:p-10">
+    <form onSubmit={handleFormSubmit} className="max-sm:px-5 grid gap-5 pt-5 md:p-10">
       <div className="grid gap-5 md:grid-cols-2">
         <div className="group">
           <label

@@ -1,4 +1,5 @@
 import Button from "@/components/ui/Button"
+import Container from "@/components/ui/Container";
 import ProductGrid from "@/components/ui/ProductGrid"
 import { ArrowUp, Gem, Leaf, Users } from "lucide-react"
 import Image from "next/image"
@@ -14,9 +15,9 @@ export const metadata = {
 const About = () => {
   return (
     <>
-      <div className="Container">
+      <Container isTop className="max-sm:px-0">
         {/* 1. Hero Section - Centered & Minimal */}
-        <section className="mb-5 flex flex-col justify-between gap-2 md:flex-row md:items-center">
+        <section className="max-sm:px-5 mb-5 flex flex-col justify-between gap-2 md:flex-row md:items-center">
           <div className="shrink-0">
             {/* <span className="text-sm font-medium tracking-widest uppercase">
               Est. 2019 • Bhuj, Gujarat
@@ -35,23 +36,23 @@ const About = () => {
 
         {/* 2. Visual Grid - Using CSS Grid instead of absolute positioning */}
         <section className="mb-24">
-          <div className="grid grid-cols-1 gap-5 md:grid-cols-12">
+          <div className="grid grid-cols-1 max-sm:gap-0 gap-5 md:grid-cols-12">
             {/* Large Main Image */}
-            <div className="overflow-hidden rounded-2xl bg-stone-200 md:col-span-8">
+            <div className="overflow-hidden max-sm:rounded-none max-h-140 rounded-md bg-stone-200 md:col-span-8">
               <Image
                 priority
                 loading="eager"
-                style={{ maxWidth: "100%", maxHeight: "none" }}
+                style={{ maxWidth: "100%", maxHeight: "auto", aspectRatio: "auto" }}
                 width={500}
                 height={500}
                 src="https://cdn.shopify.com/s/files/1/2447/5025/files/DSC08563w_1024x1024.jpg"
                 alt="Fabric detail"
-                className="h-full w-full object-cover transition-transform duration-700 scale-105 hover:scale-100"
+                className="object-cover transition-transform duration-700 scale-105 hover:scale-100"
               />
             </div>
             {/* Two stacked smaller images */}
-            <div className="grid grid-rows-2 gap-5 md:col-span-4">
-              <div className="overflow-hidden rounded-2xl bg-stone-200">
+            <div className="grid grid-rows-2 max-sm:gap-0 gap-5 md:col-span-4">
+              <div className="overflow-hidden max-sm:rounded-none rounded-md bg-stone-200">
                 <Image
                   loading="lazy"
                   width={200}
@@ -62,7 +63,7 @@ const About = () => {
                   className="w-full h-full object-cover transition-transform duration-700 scale-105 hover:scale-100"
                 />
               </div>
-              <div className="bg-primary flex flex-col items-start justify-center rounded-2xl p-8 text-white dark:bg-white/10">
+              <div className="bg-primary flex flex-col items-start justify-center max-sm:rounded-none rounded-md p-8 text-white dark:bg-white/10">
                 <h3 className="mb-2 font-serif text-3xl">100%</h3>
                 <p>Handcrafted by master artisans.</p>
               </div>
@@ -71,7 +72,7 @@ const About = () => {
         </section>
 
         {/* 3. The Process / Values - Clean 3-Column Layout */}
-        <section className="mx-auto mb-16 max-w-7xl">
+        <section className="max-sm:px-5 mx-auto mb-16 max-w-7xl">
           <ProductGrid
             className={"grid-cols-1 gap-10 sm:grid-cols-2 lg:grid-cols-3 2xl:grid-cols-3"}
           >
@@ -107,7 +108,7 @@ const About = () => {
             </div>
           </ProductGrid>
         </section>
-      </div>
+      </Container>
       {/* 4. CTA Strip */}
       <section className="bg-primary/10 px-5 py-20 text-center dark:bg-white/10">
         <h2 className="mb-6 font-serif text-3xl">Experience the tradition.</h2>

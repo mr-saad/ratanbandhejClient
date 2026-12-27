@@ -1,3 +1,4 @@
+import Container from "@/components/ui/Container";
 import CreateAccountForm from "./CreateAccountForm"
 
 export const metadata = {
@@ -9,9 +10,9 @@ export const metadata = {
 
 export default function CreateAccount() {
   return (
-    <div className="Container">
+    <Container isTop>
       <h1 className="heading text-center">Create an Account</h1>
       <CreateAccountForm />
-    </div>
+    </Container>
   )
 }

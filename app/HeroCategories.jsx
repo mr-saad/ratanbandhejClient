@@ -1,3 +1,4 @@
+import Container from "@/components/ui/Container";
 import sanity from "@/lib/server/sanity"
 import Image from "next/image"
 import Link from "next/link"
@@ -16,7 +17,7 @@ const getCategories = async () => {
 export default async function HeroCategories() {
   const categories = await getCategories()
   return (
-    <div className="Container pb-0! flex gap-2 overflow-x-auto">
+    <Container isTop className="pb-0 flex gap-2 overflow-x-auto" style={{ scrollbarWidth: "none" }}>
       {categories.map((cat) => {
         return (
           <Link
@@ -38,19 +39,19 @@ export default async function HeroCategories() {
                   backgroundRepeat: "no-repeat",
                 }}
                 src={`${cat.image.url}?w=300&auto=format`}
-                width={200}
-                height={200}
+                width={120}
+                height={120}
                 className="aspect-square scale-105 object-cover object-top transition duration-300 ease-in-out will-change-transform group-focus-within:scale-100 group-hover:scale-100"
               />
             )}
-            <div className="absolute inset-0 flex flex-col justify-end bg-linear-to-t from-[#111]/70 to-transparent p-2 transition-all md:p-5">
-              <h2 className="text-sm text-white capitalize md:text-base">
+            <div className="absolute inset-0 flex flex-col justify-end bg-linear-to-t from-[#111]/70 to-transparent p-2 transition-all">
+              <h2 className="text-sm text-white capitalize md:text-base leading-tight">
                 {cat.type}
               </h2>
             </div>
           </Link>
         )
       })}
-    </div>
+    </Container>
   )
 }

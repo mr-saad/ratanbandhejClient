@@ -1,7 +1,8 @@
 import ScrollToTop from "@/components/ScrollToTop"
+import Container from "@/components/ui/Container";
 export default function Loading() {
   return (
-    <div className="Container mx-auto md:max-w-4xl md:pt-10">
+    <Container isTop className="mx-auto md:max-w-4xl">
       <ScrollToTop />
       <div className="grid gap-5 md:grid-cols-2">
         <div className="aspect-square max-w-full animate-pulse rounded-md bg-stone-200 dark:bg-white/20"></div>
@@ -30,6 +31,6 @@ export default function Loading() {
           </table>
         </div>
       </div>
-    </div>
+    </Container>
   )
 }

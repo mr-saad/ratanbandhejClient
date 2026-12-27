@@ -1,8 +1,9 @@
 import ScrollToTop from "@/components/ScrollToTop"
+import Container from "@/components/ui/Container";
 import ProductGrid from "@/components/ui/ProductGrid"
 export default function Loading() {
   return (
-    <div className="Container">
+    <Container isTop>
       <ScrollToTop />
 
       <div className="mb-5 flex flex-wrap gap-2 md:gap-5">
@@ -30,6 +31,6 @@ export default function Loading() {
             ></div>
           ))}
       </ProductGrid>
-    </div>
+    </Container>
   )
 }

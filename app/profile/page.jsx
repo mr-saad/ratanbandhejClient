@@ -24,6 +24,7 @@ import Empty from "@/components/ui/Empty"
 import cn from "@/lib/utils/cn"
 import { initialAuth } from "@/lib/context/Provider"
 import { X } from "lucide-react"
+import Container from "@/components/ui/Container";
 
 export default function Profile() {
   const { auth, cart, setAuth, authLoading } = useRatanContext()
@@ -69,7 +70,7 @@ export default function Profile() {
   }
 
   return (
-    <div className="Container">
+    <Container isTop>
       <div className="flex items-start justify-between">
         <h1 className="heading mb-5">Profile</h1>
         <Button
@@ -147,8 +148,8 @@ export default function Profile() {
                       key={order?._id}
                       className="flex flex-col justify-between gap-5 border-b border-black/10 p-5 pl-0 transition-colors last:border-0 md:flex-row md:items-center dark:border-white/10"
                     >
-                      <div className="flex items-start gap-5">
-                        <div className="shrink-0 rounded-lg bg-stone-200 dark:bg-primary/50">
+                      <div className="flex items-start gap-3">
+                        <div className="shrink-0 rounded-lg bg-white dark:bg-white/20">
                           <Image
                             placeholder="blur"
                             blurDataURL={order?.product?.image?.lqip}
@@ -160,12 +161,12 @@ export default function Profile() {
                             width={70}
                             height={70}
                             alt={order?.product?.title}
-                            className="aspect-square object-cover rounded-md"
+                            className="aspect-square object-cover rounded-md text-xs"
                           />
                         </div>
                         <div>
                           {/*<p className="text-sm">Order #{order?._id}</p>*/}
-                          <p className="highlight line-clamp-2 leading-none">{order?.product?.title}</p>
+                          <p className="highlight line-clamp-2 leading-none max-sm:text-sm pb-0.5">{order?.product?.title}</p>
                           <p className="mt-1 text-sm">
                             Placed on{" "}
                             {new Date(order?._createdAt).toLocaleDateString(
@@ -192,10 +193,9 @@ export default function Profile() {
                                   : order.status === "Shipped"
                                     ? <Check size={16} />
                                     : <RefreshCw size={16} />}
-                              {/*<span className="mr-1 inline-block h-2 w-2 rounded-full bg-current"></span>*/}
                               {order?.status}
                             </div>
-                            <p>
+                            <p className="max-sm:text-sm">
                               ₹{order?.product?.price}
                             </p>
                           </div>
@@ -226,7 +226,7 @@ export default function Profile() {
           {activeTab === "cart" && (
             <>
               {cart.length > 0 ? (
-                <ProductGrid>
+                <div className="grid gap-4">
                   {cart.map((i) => {
                     return (
                       <CartItem
@@ -236,7 +236,7 @@ export default function Profile() {
                       />
                     )
                   })}
-                </ProductGrid>
+                </div>
               ) : (
                 <Empty
                   className={"mt-10"}
@@ -255,7 +255,7 @@ export default function Profile() {
           )}
         </div>
       </div>
-    </div>
+    </Container>
   )
 }
 
@@ -264,26 +264,32 @@ export default function Profile() {
 const CartItem = ({ _id, slug, title, image, price, handleRemoveFromCart }) => {
   const [cartOpLoading, setCartOpLoading] = useState(false)
   return (
-    <Card className={"overflow-clip"}>
-      <Link href={"/products/" + slug} className="group">
-        <div className="relative aspect-square overflow-clip bg-stone-100">
+    // <Card className={"overflow-clip"}>
+      <Link href={"/products/" + slug} className={cn("group flex gap-3 pb-4 border-b last:border-b-0 border-black/10 dark:border-white/10")}>
+        <div className="aspect-square shrink-0 w-17.5 overflow-clip bg-white dark:bg-white/20 rounded-md">
           <Image
             placeholder="blur"
             blurDataURL={image.lqip}
-            width={300}
-            height={300}
+            width={70}
+            height={70}
             style={{
               backgroundSize: "cover",
               backgroundRepeat: "no-repeat",
             }}
             src={`${image.url}?w=480&auto=format`}
             alt={title}
-            className="h-full w-full scale-105 object-cover transition-transform duration-300 will-change-transform group-hover:scale-100 group-focus-visible:scale-100"
+            className="h-full w-full scale-105 text-xs object-cover transition-transform duration-300 will-change-transform group-hover:scale-100 group-focus-visible:scale-100"
           />
-          <Button
+
+        </div>
+        <div className="grow">
+          <h4 className="highlight leading-none mb-1 line-clamp-2 pb-0.5 max-sm:text-sm">{title}</h4>
+          <div className="flex gap-3 justify-between items-center">
+            <p className="max-sm:text-sm">₹{price}</p>
+             <Button
             disabled={cartOpLoading}
-            variant={"danger"}
-            className="absolute top-2 right-2"
+            variant={"ghost"}
+            className="text-red-600"
             onClick={(e) => {
               setCartOpLoading(true)
               handleRemoveFromCart(e, _id)
@@ -296,13 +302,10 @@ const CartItem = ({ _id, slug, title, image, price, handleRemoveFromCart }) => {
               <Trash2 size={14} />
             )}
           </Button>
-        </div>
-        <div className="md:p-5 p-2">
-          <h4 className="highlight leading-[1.1] mb-1 line-clamp-3 text-sm">{title}</h4>
-          <p className="text-base">₹{price}</p>
+          </div>
         </div>
       </Link>
-    </Card>
+    // </Card>
   )
 }
 

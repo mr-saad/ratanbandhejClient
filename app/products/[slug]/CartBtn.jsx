@@ -31,13 +31,12 @@ export default function CartBtn({ prod }) {
         showCartBtn ? (
           <Button
             title="Add to Cart"
-            variant={"primary"}
             onClick={() => {
               addToCartBtn(prod)
             }}
           >
             <span className="flex items-center justify-center gap-1">
-              <ShoppingCart size={18} className="cursor-pointer fill-white" />
+              <ShoppingCart size={18} className="cursor-pointer stroke-white" />
             </span>
           </Button>
         ) : (
@@ -49,7 +48,7 @@ export default function CartBtn({ prod }) {
             <span className="flex items-center justify-center gap-1">
               <ShoppingCart
                 size={18}
-                className="cursor-pointer stroke-primary"
+                className="cursor-pointer [&>path:nth-child(2)]:fill-current"
               />
             </span>
           </Button>

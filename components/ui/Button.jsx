@@ -10,9 +10,9 @@ const btnVariants = cva(
         primary:
           "hover:bg-primary-dark focus-visible:bg-primary-dark bg-primary border border-primary outline-primary-dark",
         secondary:
-          "text-primary hover:outline-primary focus-visible:outline-primary-800 border-primary-700 border bg-transparent",
+          "text-primary dark:text-white hover:outline-primary focus-visible:outline-primary-800 border-primary-700 border bg-transparent",
         ghost:
-          "text-primary-700 border border-transparent hover:bg-primary/10 focus-visible:bg-primary/10 dark:hover:bg-primary-700/20 dark:focus-visible:bg-primary-700/20 focus-visible:ring-2 focus-visible:ring-primary",
+          "text-primary-700 border border-transparent hover:bg-primary/10 focus-visible:bg-primary/10 dark:hover:bg-white/10 dark:focus-visible:bg-white/10 focus-visible:ring-2 focus-visible:ring-primary",
         danger:
           "hover:bg-red-800 focus-visible:bg-red-800 outline-red-800 bg-red-700 text-white",
       },

@@ -1,5 +1,6 @@
 import isAuthenticated from "@/lib/server/isAuthenticated"
 import SignInForm from "./SignInForm"
+import Container from "@/components/ui/Container";
 
 export const metadata = {
   title: "Sign In",
@@ -12,19 +13,19 @@ export default async function LogIn() {
   const auth = await isAuthenticated()
   if (auth.verified || auth.noAcc)
     return (
-      <div className="Container">
+      <Container isTop>
         <h1 className="heading text-center">Sign In</h1>
         <SignInForm />
-      </div>
+      </Container>
     )
   else
     return (
-      <div className="Container">
+      <Container isTop>
         <h1 className="heading wrap-break-word">
           We&apos;ve sent an Verification E-Mail to{" "}
           <span className="break-all">{auth.email}</span> <br /> Check your
           Inbox & Verify Your Account to Continue.
         </h1>
-      </div>
+      </Container>
     )
 }

@@ -6,6 +6,7 @@ import { useEffect, useState } from "react"
 import Empty from "@/components/ui/Empty"
 import FilterPopover from "./FilterPopover"
 import Button from "@/components/ui/Button"
+import Container from "@/components/ui/Container";
 
 export default function FilteredProducts({ data }) {
   const searchParams = useSearchParams()
@@ -68,7 +69,7 @@ export default function FilteredProducts({ data }) {
   }, [search])
 
   return (
-    <div className="Container">
+    <Container isTop>
       <div className="flex max-w-3xl flex-wrap items-center gap-2 md:gap-5">
         <FilterPopover
           handleFilter={handleFilter}
@@ -109,6 +110,6 @@ export default function FilteredProducts({ data }) {
           }
         />
       )}
-    </div>
+    </Container>
   )
 }

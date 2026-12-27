@@ -28,7 +28,7 @@ function PopoverContent({
         alignOffset={alignOffset}
         side={side}
         sideOffset={sideOffset}
-        className="isolate z-2 shadow"
+        className="isolate z-2"
       >
         <PopoverPrimitive.Popup
           data-slot="popover-content"
